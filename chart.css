@@ -1,0 +1,360 @@
+/* ============================================================
+   chart.css — CryptoLens Price Chart Page
+   ============================================================ */
+
+/* ── Chart Controls Bar ──────────────────────────────────────── */
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 40px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 81px;
+  z-index: 90;
+  backdrop-filter: blur(12px);
+}
+
+/* ── Coin Selector ───────────────────────────────────────────── */
+.coin-selector-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.selected-coin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  cursor: pointer;
+  min-width: 220px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+
+.selected-coin:hover,
+.selected-coin.open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(247,147,26,0.15);
+}
+
+.sel-coin-img {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--surface3);
+  flex-shrink: 0;
+}
+
+.sel-coin-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sel-coin-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sel-coin-symbol {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sel-arrow {
+  color: var(--text3);
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+.selected-coin.open .sel-arrow { transform: rotate(180deg); }
+
+/* Dropdown */
+.coin-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+  z-index: 200;
+  animation: dropdown-in 0.15s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.dropdown-search-wrap {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+#dropdown-search {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+#dropdown-search:focus { border-color: var(--accent); }
+#dropdown-search::placeholder { color: var(--text3); }
+
+.coin-list {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface3) transparent;
+}
+
+.coin-list::-webkit-scrollbar { width: 4px; }
+.coin-list::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
+
+.coin-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--border);
+}
+.coin-list-item:last-child { border-bottom: none; }
+.coin-list-item:hover { background: var(--surface2); }
+.coin-list-item.selected { background: rgba(247,147,26,0.08); }
+
+.coin-list-item img {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--surface3);
+  flex-shrink: 0;
+}
+
+.coin-list-item .cli-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+  flex: 1;
+}
+
+.coin-list-item .cli-sym {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.coin-list-item .cli-rank {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  min-width: 24px;
+  text-align: right;
+}
+
+/* ── Stat Pills ──────────────────────────────────────────────── */
+.chart-stat-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 120px;
+}
+
+.pill-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.pill-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pill-value.pos { color: var(--green); }
+.pill-value.neg { color: var(--red); }
+
+/* ── Range Selector ──────────────────────────────────────────── */
+.range-selector {
+  display: flex;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.range-btn {
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-right: 1px solid var(--border);
+  letter-spacing: 0.04em;
+}
+.range-btn:last-child { border-right: none; }
+.range-btn:hover:not(.active) { color: var(--text); background: var(--surface3); }
+.range-btn.active {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+}
+
+/* ── Chart Area ──────────────────────────────────────────────── */
+.chart-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 40px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: calc(100vh - 280px);
+}
+
+#price-chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+}
+
+/* Loading / Error / Prompt inside chart area */
+.chart-loading,
+.chart-error,
+.chart-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px;
+  z-index: 10;
+}
+
+.chart-prompt .prompt-icon {
+  font-size: 56px;
+  filter: grayscale(0.3);
+}
+
+.chart-prompt h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.chart-prompt p {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text3);
+  max-width: 280px;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+.chart-tooltip {
+  position: absolute;
+  background: rgba(13,17,23,0.95);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  padding: 10px 14px;
+  pointer-events: none;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  transition: opacity 0.1s;
+}
+
+.tt-date {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+}
+
+.tt-price {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Crosshair ───────────────────────────────────────────────── */
+.crosshair-x,
+.crosshair-y {
+  position: absolute;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.crosshair-x {
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(247,147,26,0.4);
+  border-left: 1px dashed rgba(247,147,26,0.3);
+}
+
+.crosshair-y {
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(247,147,26,0.2);
+  border-top: 1px dashed rgba(247,147,26,0.2);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .chart-controls { padding: 12px 20px; gap: 10px; }
+  .chart-area { margin: 0 16px 20px; min-height: calc(100vh - 320px); }
+  .chart-stat-pills { display: none; }
+}
+
+@media (max-width: 600px) {
+  .selected-coin { min-width: 160px; }
+  .range-btn { padding: 7px 10px; font-size: 11px; }
+}

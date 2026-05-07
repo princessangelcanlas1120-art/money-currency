@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoLens — Price Chart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="chart.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="noise"></div>
+  <div class="grid-bg"></div>
+
+  <header>
+    <div class="header-left">
+      <div class="logo-mark">₿</div>
+      <div>
+        <h1 class="site-title">CryptoLens</h1>
+        <p class="site-sub">Real-Time Market Intelligence</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <nav class="page-nav">
+        <a href="index.html" class="nav-link">📊 Market</a>
+        <a href="chart.html" class="nav-link active">📈 Chart</a>
+      </nav>
+      <div class="last-updated">
+        <span class="dot-pulse"></span>
+        <span id="chart-update-time">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chart Controls Bar -->
+  <div class="chart-controls">
+
+    <!-- Coin Selector -->
+    <div class="coin-selector-wrap">
+      <div class="selected-coin" id="selected-coin-display">
+        <img class="sel-coin-img" id="sel-img" src="" alt="" />
+        <div class="sel-coin-info">
+          <span class="sel-coin-name" id="sel-name">Select a coin</span>
+          <span class="sel-coin-symbol" id="sel-symbol">—</span>
+        </div>
+        <span class="sel-arrow">▾</span>
+      </div>
+      <div class="coin-dropdown hidden" id="coin-dropdown">
+        <div class="dropdown-search-wrap">
+          <input type="text" id="dropdown-search" placeholder="Search coins..." autocomplete="off" />
+        </div>
+        <ul class="coin-list" id="coin-list"></ul>
+      </div>
+    </div>
+
+    <!-- Stat Pills -->
+    <div class="chart-stat-pills">
+      <div class="stat-pill">
+        <span class="pill-label">Price</span>
+        <span class="pill-value" id="cp-price">—</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-label">24h Change</span>
+        <span class="pill-value" id="cp-change">—</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-label">Market Cap</span>
+        <span class="pill-value" id="cp-mcap">—</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-label">Volume</span>
+        <span class="pill-value" id="cp-vol">—</span>
+      </div>
+    </div>
+
+    <!-- Range Selector -->
+    <div class="range-selector">
+      <button class="range-btn" data-days="1">1D</button>
+      <button class="range-btn active" data-days="7">7D</button>
+      <button class="range-btn" data-days="30">30D</button>
+      <button class="range-btn" data-days="90">3M</button>
+      <button class="range-btn" data-days="365">1Y</button>
+    </div>
+
+  </div>
+
+  <!-- Chart Area -->
+  <div class="chart-area">
+
+    <!-- Loading -->
+    <div class="chart-loading hidden" id="chart-loading">
+      <div class="loader-grid">
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+      </div>
+      <p class="loading-text">Loading chart data<span class="ellipsis">...</span></p>
+    </div>
+
+    <!-- Error -->
+    <div class="chart-error hidden" id="chart-error">
+      <div class="error-icon">⚠</div>
+      <p id="chart-error-msg">Failed to load chart data.</p>
+      <button class="retry-btn" id="chart-retry">↺ Retry</button>
+    </div>
+
+    <!-- Prompt (no coin selected) -->
+    <div class="chart-prompt hidden" id="chart-prompt">
+      <div class="prompt-icon">📈</div>
+      <h2>Select a Coin</h2>
+      <p>Choose a cryptocurrency above to view its full price history chart.</p>
+    </div>
+
+    <!-- The Canvas -->
+    <canvas id="price-chart" class="hidden"></canvas>
+
+    <!-- Tooltip -->
+    <div class="chart-tooltip hidden" id="chart-tooltip">
+      <span class="tt-date" id="tt-date">—</span>
+      <span class="tt-price" id="tt-price">—</span>
+    </div>
+
+    <!-- Crosshair -->
+    <div class="crosshair-x hidden" id="crosshair-x"></div>
+    <div class="crosshair-y hidden" id="crosshair-y"></div>
+
+  </div>
+
+  <footer>
+    <p>Powered by <a href="https://www.coingecko.com/" target="_blank">CoinGecko API</a> · Data refreshes every 60s · Prices in real-time</p>
+    <p class="footer-note">IPT101 Final Project · CryptoLens</p>
+  </footer>
+
+  <script src="chart.js"></script>
+</body>
+</html>

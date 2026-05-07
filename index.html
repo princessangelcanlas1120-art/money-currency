@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoLens — Live Crypto Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- Grid background -->
+  <div class="grid-bg"></div>
+
+  <header>
+    <div class="header-left">
+      <div class="logo-mark">₿</div>
+      <div>
+        <h1 class="site-title">CryptoLens</h1>
+        <p class="site-sub">Real-Time Market Intelligence</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <nav class="page-nav">
+        <a href="index.html" class="nav-link active">📊 Market</a>
+        <a href="chart.html" class="nav-link">📈 Chart</a>
+      </nav>
+      <div class="currency-toggle">
+        <button class="cur-btn active" data-currency="usd">USD $</button>
+        <button class="cur-btn" data-currency="php">PHP ₱</button>
+      </div>
+      <div class="last-updated">
+        <span class="dot-pulse"></span>
+        <span id="update-time">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <section class="search-section">
+    <div class="search-wrapper">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="Search coins — Bitcoin, Ethereum, Solana..." autocomplete="off" />
+      <kbd class="search-clear" id="clear-search" title="Clear">✕</kbd>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar" id="stats-bar">
+    <div class="stat-item">
+      <span class="stat-label">Market Cap</span>
+      <span class="stat-value" id="total-mcap">—</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">24h Volume</span>
+      <span class="stat-value" id="total-vol">—</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">BTC Dominance</span>
+      <span class="stat-value" id="btc-dom">—</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">Active Coins</span>
+      <span class="stat-value" id="active-coins">—</span>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Error State -->
+    <div class="error-state hidden" id="error-state">
+      <div class="error-icon">⚠</div>
+      <h2>Connection Failed</h2>
+      <p id="error-message">Unable to reach the CoinGecko API. Please check your connection and try again.</p>
+      <button class="retry-btn" id="retry-btn">↺ Retry</button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" id="loading-state">
+      <div class="loader-grid">
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+        <div class="loader-block"></div>
+      </div>
+      <p class="loading-text">Fetching live market data<span class="ellipsis">...</span></p>
+    </div>
+
+    <!-- Coins Table -->
+    <div class="table-container hidden" id="table-container">
+      <table id="coins-table">
+        <thead>
+          <tr>
+            <th class="th-rank sortable active-sort" data-col="rank"># <span class="sort-arrow">↑</span></th>
+            <th class="th-coin">Coin</th>
+            <th class="th-price sortable" data-col="price">Price <span class="sort-arrow">↕</span></th>
+            <th class="th-change sortable" data-col="change">24h % <span class="sort-arrow">↕</span></th>
+            <th class="th-mcap sortable" data-col="mcap">Market Cap <span class="sort-arrow">↕</span></th>
+            <th class="th-vol">24h Volume</th>
+            <th class="th-supply">Circulating Supply</th>
+            <th class="th-sparkline">7-Day Trend</th>
+          </tr>
+        </thead>
+        <tbody id="coins-tbody">
+        </tbody>
+      </table>
+
+      <div class="no-results hidden" id="no-results">
+        <p>No coins match "<span id="search-term"></span>"</p>
+      </div>
+    </div>
+
+    <!-- PHP Converter Panel -->
+    <section class="converter-panel" id="converter-panel">
+      <div class="converter-header">
+        <h2 class="converter-title">₱ PHP Peso Converter</h2>
+        <p class="converter-sub">Quickly convert any amount to Philippine Peso</p>
+      </div>
+      <div class="converter-body">
+        <div class="converter-row">
+          <div class="conv-field">
+            <label>Amount (USD)</label>
+            <input type="number" id="conv-usd" placeholder="e.g. 100" min="0" />
+          </div>
+          <div class="conv-arrow">⇄</div>
+          <div class="conv-field">
+            <label>Amount (PHP ₱)</label>
+            <input type="number" id="conv-php" placeholder="—" readonly />
+          </div>
+        </div>
+        <p class="conv-rate" id="conv-rate-display">1 USD = <strong id="usd-php-rate">loading...</strong> PHP</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Powered by <a href="https://www.coingecko.com/" target="_blank">CoinGecko API</a> · Data refreshes every 60s · Prices in real-time</p>
+    <p class="footer-note">IPT101 Final Project · CryptoLens</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
